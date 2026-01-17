@@ -1,0 +1,19 @@
+{
+  "name": "hyperliquid-trade-ledger",
+  "version": "1.0.0",
+  "description": "Dockerized service providing trade history, position timelines, and PnL calculations for Hyperliquid users",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": ["hyperliquid", "trading", "pnl", "defi"],
+  "author": "Andrew",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  }
+}

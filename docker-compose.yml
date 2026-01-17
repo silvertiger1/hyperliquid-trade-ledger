@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: hyperliquid-trade-ledger
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATASOURCE_TYPE=hyperliquid
+      - HYPERLIQUID_API_URL=https://api.hyperliquid.xyz
+      # For future use with builder-only mode:
+      # - TARGET_BUILDER=0x...
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
